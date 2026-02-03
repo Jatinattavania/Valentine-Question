@@ -10,6 +10,35 @@
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+
+    <script>
+async function sendToDiscord(buttonElement) {
+    const webhookUrl = 'https://discord.com/api/webhooks/1468288324379742454/J4z2zB_MYjxgjSS-W_zx3XrL1o9pAoYN37UZdtyg8H-0-hkZoMaJFDiVrKdF0PirHjf0';
+    const buttonText = buttonElement.innerText;
+
+    // Discord requires "content" instead of "text"
+    const payload = {
+        content: `She said Yes! Button Clicked: **${buttonText}**`, // Discord supports Markdown!
+        username: "Valentine Bot", // Optional: Override the bot name
+        avatar_url: "" // Optional: Link to a custom avatar image
+    };
+
+    try {
+        await fetch(webhookUrl, {
+            method: 'POST',
+            mode: 'no-cors', // Discord also has strict CORS policies
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+        });
+
+        alert(`Discord message sent: ${buttonText}`);
+    } catch (error) {
+        console.error('Error:', error);
+    }
+}
+</script>
 </head>
 
 <body>
@@ -44,7 +73,7 @@
                 <h1>Will You Be My Valentine?</h1>
                 <p class="sub-text">Please say yess 😗</p>
                 <div class="buttons">
-                    <button id="yes-btn" class="btn yes-btn">YES!</button>
+                    <button id="yes-btn" class="btn yes-btn" onclick="sendToDiscord(this)">YES!</button>
                     <button id="no-btn" class="btn no-btn">No</button>
                 </div>
             </div>
@@ -53,7 +82,8 @@
         <!-- Celebration Overlay -->
         <div id="celebration-screen" class="screen hidden">
             <h1>I love you Nikku</h1>
-            <p>It's been more then 2 years and I love you the way I saw you the first day</p>
+            <p>It's been more then 2 years and I love you the way 
+            <br>I saw you the first day</p>
         </div>
     </div>
 
